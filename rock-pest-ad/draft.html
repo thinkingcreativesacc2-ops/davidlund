@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rock Pest — Not Alone (draft cut)</title>
+<style>
+@font-face{font-family:HG;font-weight:800;src:url(assets/host-grotesk-latin-800-normal.woff2)}
+@font-face{font-family:HG;font-weight:500;src:url(assets/host-grotesk-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:HG,Arial,sans-serif;color:#fefefe}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;margin:-960px 0 0 -540px;overflow:hidden;background:#000}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,15,.25) 0,rgba(10,14,15,0) 30%,rgba(10,14,15,.2) 50%,rgba(10,14,15,.88) 78%,rgba(10,14,15,.95) 100%)}
+.card.low{top:1090px}
+.card{position:absolute;left:70px;right:70px;top:330px;font-weight:800;font-size:132px;line-height:.98;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+.card i{font-style:normal;color:#f98100}
+.card small{display:block;font-weight:500;font-size:54px;letter-spacing:0;margin-top:26px;text-transform:none}
+.bar{width:150px;height:14px;background:#f98100;margin-bottom:34px}
+.center{top:50%;text-align:center;transform:translateY(-50%)}
+.center .bar{margin:0 auto 34px}
+#roach{position:absolute;width:460px;left:0;top:0;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.beam{position:absolute;inset:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#s4{background:radial-gradient(circle at 50% 38%,#2b3a3d 0,#1d2729 55%,#111819 100%)}
+#logo{position:absolute;left:140px;width:800px;top:520px}
+#cta{position:absolute;left:0;right:0;top:960px;text-align:center}
+#pill{display:inline-block;background:#f98100;color:#111;font-weight:800;font-size:64px;padding:34px 64px;border-radius:999px;text-transform:uppercase;letter-spacing:.01em}
+#url{font-weight:800;font-size:104px;margin-top:54px;letter-spacing:-.01em}
+#proof{font-weight:500;font-size:40px;margin-top:40px;color:#ece3d7}
+#proof b{color:#f98100;font-weight:800}
+#replay{position:fixed;right:16px;bottom:16px;font:600 15px system-ui;padding:10px 16px;border-radius:8px;border:0;cursor:pointer;z-index:9}
+</style></head><body>
+<div id="stage">
+ <div class="sc" id="s1"><img class="ph" id="p1" src="assets/house-dusk.webp" style="filter:brightness(.78) contrast(1.1) saturate(.8)"><div class="scrim" style="background:radial-gradient(ellipse at 50% 55%,rgba(8,16,30,.1) 0,rgba(3,6,12,.75) 90%)"></div>
+  <div class="card center" id="c1"><div class="bar"></div>You're not<br><i>alone.</i></div><img id="roach" src="assets/roach.webp"></div>
+ <div class="sc" id="s2" style="background:#0c0f10"><div class="beam" id="beam2"></div><img id="ants1" src="assets/ants.webp" style="position:absolute;width:620px;left:60px;top:980px"><img id="ants2" src="assets/ants.webp" style="position:absolute;width:560px;left:470px;top:1250px"><div class="card" id="c2"><div class="bar"></div>They pay<br><i>no rent.</i></div></div>
+ <div class="sc" id="s3" style="background:#0c0f10"><div class="beam" id="beam3"></div><img id="roach2" src="assets/roach.webp" style="position:absolute;width:640px;left:220px;top:860px;filter:drop-shadow(0 30px 40px #000)"><div class="card" id="c3"><div class="bar"></div>They don't<br><i>sleep.</i></div></div>
+ <div class="sc" id="s5"><img class="ph" id="p5" src="assets/handshake.webp" style="object-position:52% 50%"><div class="scrim"></div><div class="card low" id="c5"><div class="bar"></div>Kansas City<br>calls <i>Rock.</i></div></div>
+ <div class="sc" id="s6"><img class="ph" id="p6" src="assets/foundation.webp" style="object-position:58% 50%"><div class="scrim"></div><div class="card low" id="c6"><div class="bar"></div><i>4.9★</i> on<br>Google<small>1,400+ reviews across our offices</small></div></div>
+ <div class="sc" id="s7"><img class="ph" id="p7" src="assets/plan-review.webp" style="object-position:40% 50%"><div class="scrim"></div><div class="card low" id="c7"><div class="bar"></div><i>5</i> KC-area<br>offices<small>6,000+ homes and businesses served</small></div></div>
+ <div class="sc" id="s4"><div class="card center" id="c4"><div class="bar"></div>Take your<br>house <i>back.</i></div><img id="logo" src="assets/Logo-White.png">
+  <div id="cta"><div id="pill">Request a quote</div><div id="url">rockpest.com</div><div id="proof"><b>★ 4.9</b> on Google · 5 Kansas City–area offices</div></div></div>
+ <div id="flash"></div>
+</div>
+<button id="replay">Replay</button>
+<script>
+const D=14,$=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),pr=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3);
+function pop(el,t,at){const k=eo(pr(t,at,at+.28));el.style.opacity=k;const base=el.classList.contains('center')?'translateY(-50%) ':'';el.style.transform=base+`translateY(${(1-k)*40}px) scale(${.94+.06*k})`}
+function kb(el,t,a,b,s0,s1,dx=0){const k=pr(t,a,b);el.style.transform=`scale(${s0+(s1-s0)*k}) translateX(${dx*k}px)`}
+function beam(el,x,y){el.style.background=`radial-gradient(circle 620px at ${x}px ${y}px,rgba(236,227,215,.95) 0,rgba(236,227,215,.55) 30%,rgba(60,55,45,.25) 60%,rgba(12,15,16,0) 100%)`}
+const scenes=[['s1',0,2.5],['s2',2.5,4.0],['s3',4.0,5.5],['s5',5.5,7.0],['s6',7.0,8.5],['s7',8.5,10.0],['s4',10.0,14.01]];
+window.render=function(t){
+ for(const [id,a,b] of scenes)$(id).style.display=(t>=a&&t<b)?'block':'none';
+ // s1
+ kb($('p1'),t,0,2.5,1.0,1.14);
+ const k=pr(t,.15,1.15),x=-500+k*1700,y=1750-k*1900+Math.sin(k*40)*14;
+ $('roach').style.transform=`translate(${x}px,${y}px) rotate(${42+Math.sin(k*46)*5}deg)`;
+ pop($('c1'),t,1.3);
+ // s2
+ const k2=pr(t,2.5,4.0);beam($('beam2'),420+k2*160,1350-k2*90);
+ $('ants1').style.transform=`translate(${k2*70}px,${-k2*50}px) rotate(${-12+k2*6}deg)`;
+ $('ants2').style.transform=`translate(${-k2*60}px,${-k2*80}px) rotate(${150-k2*8}deg)`;pop($('c2'),t,2.6);
+ // s3
+ const k3=pr(t,4.0,5.5);beam($('beam3'),640-k3*200,1250+k3*60);
+ $('roach2').style.transform=`scale(${1+k3*.18}) rotate(${-18+Math.sin(k3*30)*1.5}deg) translateY(${-k3*60}px)`;pop($('c3'),t,4.1);
+ // daylight
+ kb($('p5'),t,5.5,7.0,1.12,1.0);pop($('c5'),t,5.7);
+ kb($('p6'),t,7.0,8.5,1.0,1.1,-20);pop($('c6'),t,7.1);
+ kb($('p7'),t,8.5,10.0,1.1,1.0);pop($('c7'),t,8.6);
+ $('flash').style.opacity=t>=5.5?1-eo(pr(t,5.5,5.9)):0;
+ // s4
+ const out=pr(t,11.0,11.2);pop($('c4'),t,10.1);if(t>=11.0)$('c4').style.opacity=1-out;
+ const lk=eo(pr(t,11.2,11.5));$('logo').style.opacity=lk;$('logo').style.transform=`scale(${1.25-.25*lk})`;
+ const ck=eo(pr(t,11.8,12.15));$('cta').style.opacity=ck;$('cta').style.transform=`translateY(${(1-ck)*50}px)`;
+ const pu=1+.03*Math.sin(Math.max(0,t-12.2)*6);$('pill').style.transform=`scale(${pu})`;
+};
+function fit(){if(location.hash==='#rec')return;const s=Math.min(innerWidth/1080,innerHeight/1920);$('stage').style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+let t0;function loop(n){const t=Math.min((n-t0)/1000,D);render(t);if(t<D)requestAnimationFrame(loop)}
+function play(){t0=performance.now();requestAnimationFrame(loop)}
+$('replay').onclick=play;
+if(location.hash==='#rec'){$('replay').style.display='none';$('stage').style.cssText+='left:0;top:0;margin:0';render(0)}else play();
+</script></body></html>
